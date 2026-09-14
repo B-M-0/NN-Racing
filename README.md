@@ -58,7 +58,7 @@ killing a run never loses progress. Resume with `--resume python_env/best.nn`.
 
 ## How a car works
 
-Each tick a car reads 5 rays (âˆ’90Â°â€¦+90Â°, 200px range, normalised) plus its own
+Each tick a car reads 5 rays (180° FOV, 200px range, normalised) plus its own
 normalised speed. That 6-vector goes through a `6 â†’ 12 â†’ 8 â†’ 2` tanh network.
 The two outputs are acceleration and steering, each in âˆ’1â€¦1, applied with the
 same constants the original pygame prototype used: `speed += accel * 0.15`,
