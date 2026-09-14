@@ -29,6 +29,10 @@ int Matrix::get_rows() const { return this->rows; }
 int Matrix::get_columns() const { return this->cols; }
 
 int Matrix::size() const { return elements.size(); }
+
+const std::vector<float> &Matrix::get_data() const { return elements; }
+
+std::vector<float> &Matrix::data() { return elements; }
 void Matrix::transpose() {
   if (this->rank == row)
     this->rank = column;
@@ -72,6 +76,10 @@ Matrix Matrix::operator*(const Matrix &A) const {
   // Don't use more threads than rows
   if (num_threads > (unsigned int)this->rows)
     num_threads = this->rows;
+  // Spawning threads costs far more than a small product; network-sized
+  // matrices are multiplied millions of times per training run.
+  if ((long long)this->rows * this->cols * A.cols < 1 << 16)
+    num_threads = 1;
 
   auto worker = [&](int start_row, int end_row) {
     // Fast Path: Row-Major * Column-Major
@@ -253,6 +261,11 @@ Matrix Matrix::operator*(const Matrix &A) const {
       }
     }
   };
+
+  if (num_threads <= 1) {
+    worker(0, this->rows);
+    return output;
+  }
 
   std::vector<std::thread> threads;
   int rows_per_thread = this->rows / num_threads;

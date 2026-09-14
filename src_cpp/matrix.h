@@ -24,6 +24,9 @@ public:
   int get_columns() const;
   int size() const;
 
+  const std::vector<float> &get_data() const;
+  std::vector<float> &data();
+
   void transpose();
 
   // Accessor

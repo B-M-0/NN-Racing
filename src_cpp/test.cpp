@@ -61,6 +61,7 @@ void test_associativity() {
 
   if (AB_C == A_BC) {
     std::cout << "  Associativity holds." << std::endl;
+  } else {
     assert(false && "Associativity should hold for matrix multiplication");
   }
 }
