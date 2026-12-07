@@ -24,7 +24,8 @@ add_library(nn_core STATIC
 target_include_directories(nn_core PUBLIC src_cpp)
 set_property(TARGET nn_core PROPERTY POSITION_INDEPENDENT_CODE ON)
 
-# matrix.cpp uses AVX2 + FMA intrinsics directly.
+# matrix.cpp uses AVX2 + FMA intrinsics directly. clang-cl takes the MSVC
+# branch; its /arch:AVX2 enables FMA as well.
 if(MSVC)
   target_compile_options(nn_core PUBLIC /arch:AVX2)
 else()
