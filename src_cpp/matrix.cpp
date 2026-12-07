@@ -2,7 +2,11 @@
 #include <immintrin.h>
 #include <thread>
 #include <vector>
+#include "mca_markers.h"
 
+namespace {
+  const unsigned int HW_threads = std::thread::hardware_concurrency();
+}
 Matrix::Matrix(int m, int n, std::vector<float> x, Rank rank) {
   this->rows = m;
   this->cols = n;
@@ -70,7 +74,7 @@ Matrix Matrix::operator*(const Matrix &A) const {
   Matrix output(this->rows, A.cols, row);
 
   // Determine number of threads
-  unsigned int num_threads = std::thread::hardware_concurrency();
+  unsigned int num_threads = HW_threads;
   if (num_threads == 0)
     num_threads = 2; // Fallback
   // Don't use more threads than rows
@@ -253,7 +257,7 @@ Matrix Matrix::operator*(const Matrix &A) const {
       for (int i = start_row; i < end_row; i++) {
         for (int j = 0; j < A.cols; j++) {
           float sum = 0.0f;
-          for (int k = 0; k < this->cols; k++) {
+          for (int k = 0; k < this->cols; k++) { 
             sum += (*this)(i, k) * A(k, j);
           }
           output(i, j) = sum;
