@@ -15,3 +15,9 @@ python_env/track_mask.bin
 python_env/tracks/
 # Generated: trained genomes
 *.nn
+# Visual Studio profiler sessions (large; results are in docs/profiling)
+*.diagsession
+# LLVM-MCA compiler output (regenerate with the commands in the README)
+tools/mca/reports/*.obj
+tools/mca/reports/*.s
+!tools/mca/reports/matmul_std_rowrow.s
