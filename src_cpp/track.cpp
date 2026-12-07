@@ -1,9 +1,10 @@
 #include "track.h"
-
+#include "mca_markers.h"
 #include <cstring>
 #include <fstream>
 #include <sstream>
 #include <stdexcept>
+#include <cstdint> 
 
 namespace {
 constexpr char MASK_MAGIC[4] = {'N', 'N', 'T', 'M'};
@@ -82,15 +83,23 @@ float Track::raycast(Vec2 origin, float angle_deg, float max_dist) const {
   float dx = std::cos(rad);
   float dy = -std::sin(rad);
 
-  float px = origin.x;
-  float py = origin.y;
+  float scale = 65536.0f;
+  int32_t sx = (int32_t)(dx * scale);
+  int32_t sy = (int32_t)(dy * scale);
+
+  int32_t px = (int32_t)(origin.x * scale);
+  int32_t py = (int32_t)(origin.y * scale);
   float dist = 0.0f;
+  
   while (dist < max_dist) {
-    px += dx;
-    py += dy;
+    MCA_BEGIN("raycast_step");
+    px += sx;
+    py += sy;
     dist += 1.0f;
-    if (is_wall((int)px, (int)py))
+    if (is_wall(px >> 16 ,py >> 16))
       break;
+    MCA_END("raycast_step");
   }
+  
   return dist;
 }
