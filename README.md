@@ -9,7 +9,7 @@ track. Nothing in Python can change how a car behaves.
 
 | Path | Role |
 | --- | --- |
-| `src_cpp/matrix.*` | AVX2 matrix type |
+| `src_cpp/matrix.*` | Row- or column-major matrix. Multiply uses an AVX2 2×6 tiled kernel for row × column operands, a scalar loop otherwise (what training uses), and threads for large products |
 | `src_cpp/neural_net.*` | Fixed-topology MLP: forward, mutate, crossover, save/load |
 | `src_cpp/track.*` | Occupancy grid, raycasting, checkpoint gates |
 | `src_cpp/car.*` | Car physics, collision, sensors, progress |
