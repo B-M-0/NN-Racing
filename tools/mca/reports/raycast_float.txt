@@ -1,0 +1,129 @@
+
+[0] Code Region - raycast_step
+
+Iterations:        200
+Instructions:      3800
+Total Cycles:      1015
+Total uOps:        4200
+
+Dispatch Width:    6
+uOps Per Cycle:    4.14
+IPC:               3.74
+Block RThroughput: 3.5
+
+
+Cycles with backend pressure increase [ 73.00% ]
+Throughput Bottlenecks: 
+  Resource Pressure       [ 53.99% ]
+  - Zn3ALU1  [ 18.23% ]
+  - Zn3FP2  [ 53.89% ]
+  - Zn3FP3  [ 53.89% ]
+  Data Dependencies:      [ 72.91% ]
+  - Register Dependencies [ 72.91% ]
+  - Memory Dependencies   [ 0.00% ]
+
+Critical sequence based on the simulation:
+
+              Instruction                                 Dependency Information
+        0.    vaddss	xmm3, xmm7, xmm3
+        1.    vsubss	xmm2, xmm2, xmm1
+        2.    vaddss	xmm0, xmm0, xmm4
+        3.    vcvttss2si	edx, xmm2
+        4.    vcvttss2si	eax, xmm3
+        5.    mov	ecx, edx
+        6.    or	ecx, eax
+        7.    js	.LBB13_7
+        8.    mov	ecx, dword ptr [rsi]
+        9.    cmp	ecx, eax
+        10.   jle	.LBB13_7
+        11.   cmp	dword ptr [rsi + 4], edx
+        12.   jle	.LBB13_7
+        13.   mov	edx, edx
+        14.   imul	rcx, rdx
+        15.   mov	eax, eax
+ +----< 16.   add	rcx, qword ptr [rsi + 8]
+ +----> 17.   cmp	byte ptr [rax + rcx], 0           ## REGISTER dependency:  rcx
+ +----> 18.   jne	.LBB13_7                          ## REGISTER dependency:  flags
+
+
+Instruction Info:
+[1]: #uOps
+[2]: Latency
+[3]: RThroughput
+[4]: MayLoad
+[5]: MayStore
+[6]: HasSideEffects (U)
+
+[1]    [2]    [3]    [4]    [5]    [6]    Instructions:
+ 1      3     0.50                        vaddss	xmm3, xmm7, xmm3
+ 1      3     0.50                        vsubss	xmm2, xmm2, xmm1
+ 1      3     0.50                        vaddss	xmm0, xmm0, xmm4
+ 2      2     1.00                        vcvttss2si	edx, xmm2
+ 2      2     1.00                        vcvttss2si	eax, xmm3
+ 1      0     0.17                        mov	ecx, edx
+ 1      1     0.25                        or	ecx, eax
+ 1      1     0.50                        js	.LBB13_7
+ 1      5     0.33    *                   mov	ecx, dword ptr [rsi]
+ 1      1     0.25                        cmp	ecx, eax
+ 1      1     0.50                        jle	.LBB13_7
+ 1      5     0.33    *                   cmp	dword ptr [rsi + 4], edx
+ 1      1     0.50                        jle	.LBB13_7
+ 1      0     0.17                        mov	edx, edx
+ 1      3     1.00                        imul	rcx, rdx
+ 1      0     0.17                        mov	eax, eax
+ 1      5     0.33    *                   add	rcx, qword ptr [rsi + 8]
+ 1      5     0.33    *                   cmp	byte ptr [rax + rcx], 0
+ 1      1     0.50                        jne	.LBB13_7
+
+
+Resources:
+[0]   - Zn3AGU0
+[1]   - Zn3AGU1
+[2]   - Zn3AGU2
+[3]   - Zn3ALU0
+[4]   - Zn3ALU1
+[5]   - Zn3ALU2
+[6]   - Zn3ALU3
+[7]   - Zn3BRU1
+[8]   - Zn3FP0
+[9]   - Zn3FP1
+[10]  - Zn3FP2
+[11]  - Zn3FP3
+[12.0] - Zn3FP45
+[12.1] - Zn3FP45
+[13]  - Zn3FPSt
+[14.0] - Zn3LSU
+[14.1] - Zn3LSU
+[14.2] - Zn3LSU
+[15.0] - Zn3Load
+[15.1] - Zn3Load
+[15.2] - Zn3Load
+[16.0] - Zn3Store
+[16.1] - Zn3Store
+
+
+Resource pressure per iteration:
+[0]    [1]    [2]    [3]    [4]    [5]    [6]    [7]    [8]    [9]    [10]   [11]   [12.0] [12.1] [13]   [14.0] [14.1] [14.2] [15.0] [15.1] [15.2] [16.0] [16.1] 
+1.33   1.34   1.34   2.01   2.00   2.00   2.00   2.01    -      -     3.50   3.50    -      -      -     1.33   1.34   1.34   1.33   1.34   1.34    -      -     
+
+Resource pressure by instruction:
+[0]    [1]    [2]    [3]    [4]    [5]    [6]    [7]    [8]    [9]    [10]   [11]   [12.0] [12.1] [13]   [14.0] [14.1] [14.2] [15.0] [15.1] [15.2] [16.0] [16.1] Instructions:
+ -      -      -      -      -      -      -      -      -      -     0.50   0.50    -      -      -      -      -      -      -      -      -      -      -     vaddss	xmm3, xmm7, xmm3
+ -      -      -      -      -      -      -      -      -      -     0.50   0.50    -      -      -      -      -      -      -      -      -      -      -     vsubss	xmm2, xmm2, xmm1
+ -      -      -      -      -      -      -      -      -      -     0.50   0.50    -      -      -      -      -      -      -      -      -      -      -     vaddss	xmm0, xmm0, xmm4
+ -      -      -      -      -      -      -      -      -      -     1.00   1.00    -      -      -      -      -      -      -      -      -      -      -     vcvttss2si	edx, xmm2
+ -      -      -      -      -      -      -      -      -      -     1.00   1.00    -      -      -      -      -      -      -      -      -      -      -     vcvttss2si	eax, xmm3
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	ecx, edx
+ -      -      -     0.01    -     0.99    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     or	ecx, eax
+ -      -      -     0.99    -      -      -     0.02    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     js	.LBB13_7
+0.34   0.33   0.34    -      -      -      -      -      -      -      -      -      -      -      -     0.34   0.33   0.34   0.34   0.33   0.34    -      -     mov	ecx, dword ptr [rsi]
+ -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     cmp	ecx, eax
+ -      -      -     0.02    -      -      -     0.99    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     jle	.LBB13_7
+0.32   0.37   0.32    -      -     0.01   0.99    -      -      -      -      -      -      -      -     0.32   0.37   0.32   0.32   0.37   0.32    -      -     cmp	dword ptr [rsi + 4], edx
+ -      -      -     0.99    -      -      -     0.01    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     jle	.LBB13_7
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	edx, edx
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     imul	rcx, rdx
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	eax, eax
+0.32   0.31   0.37    -      -     1.00   0.01    -      -      -      -      -      -      -      -     0.32   0.31   0.37   0.32   0.31   0.37    -      -     add	rcx, qword ptr [rsi + 8]
+0.36   0.34   0.31    -     0.01    -     1.00    -      -      -      -      -      -      -      -     0.36   0.34   0.31   0.36   0.34   0.31    -      -     cmp	byte ptr [rax + rcx], 0
+ -      -      -     0.01    -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     jne	.LBB13_7
